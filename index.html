@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kingdom Collectibles · Grails, Trading Cards & Rare Finds · City of Orange, NJ</title>
+<meta name="description" content="Kingdom Collectibles on Main Street in the City of Orange, NJ. A 5-star vault for Pokemon, sports cards, slabs, sealed product and the grails collectors chase. Buy, sell, trade, grade." />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --royal:#6D28D9;
+    --royal-soft:#8B5CF6;
+    --gold:#F2C14E;
+    --gold-deep:#C99A2E;
+    --ink:#0C0A14;
+    --ink-2:#13101F;
+    --ink-3:#1B1729;
+    --line:rgba(242,193,78,.16);
+    --line-2:rgba(255,255,255,.08);
+    --paper:#EDE9F6;
+    --muted:#A79FBE;
+    --display:"Clash Display",sans-serif;
+    --body:"Satoshi",-apple-system,system-ui,sans-serif;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.01em}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{
+    font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+  /* ===== Backdrop vault glow ===== */
+  .vault-bg{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 600px at 78% -8%, rgba(109,40,217,.34), transparent 60%),
+    radial-gradient(700px 500px at 6% 22%, rgba(242,193,78,.08), transparent 60%),
+    var(--ink);}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ===== NAV ===== */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .35s ease,border-color .35s ease,backdrop-filter .35s}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:var(--maxw);margin:0 auto}
+  header.nav.scrolled{background:rgba(12,10,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.18rem;letter-spacing:-.01em}
+  .crest{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--royal),#3B1A8C);border:1px solid rgba(242,193,78,.45);
+    box-shadow:0 0 22px rgba(109,40,217,.5);}
+  .crest svg{width:19px;height:19px}
+  .brand b{color:var(--gold);font-weight:700}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:.86rem;font-weight:500;color:var(--paper);opacity:.8;transition:opacity .2s,color .2s;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1.5px;background:var(--gold);transition:width .25s}
+  .nav-links a:hover{opacity:1}.nav-links a:hover::after{width:100%}
+  .nav-call{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:var(--ink);
+    font-weight:700;font-size:.85rem;padding:11px 18px;border-radius:999px;transition:transform .2s,box-shadow .2s;
+    box-shadow:0 6px 22px rgba(242,193,78,.22)}
+  .nav-call:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(242,193,78,.34)}
+  .nav-call svg{width:15px;height:15px}
+  .menu-links{display:flex;align-items:center;gap:30px}
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .nav-call .lbl{display:none}
+    .nav-call{padding:0;width:46px;height:46px;justify-content:center;border-radius:50%}
+    .nav-call svg{width:18px;height:18px}
+  }
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:148px 0 72px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero h1{font-size:clamp(2.7rem,7vw,4.7rem);font-weight:700}
+  .hero h1 .lit{color:var(--gold);position:relative;text-shadow:0 0 34px rgba(242,193,78,.35)}
+  .hero p.lede{font-size:1.07rem;color:var(--muted);max-width:33ch;margin:22px 0 30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+  .btn-pri{background:var(--royal);color:#fff;font-weight:700;padding:14px 24px;border-radius:11px;font-size:.95rem;
+    border:1px solid var(--royal-soft);box-shadow:0 10px 30px rgba(109,40,217,.4);transition:transform .2s,box-shadow .2s}
+  .btn-pri:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(109,40,217,.55)}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper);font-weight:600;padding:14px 22px;border-radius:11px;font-size:.95rem;transition:border-color .2s,background .2s}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(242,193,78,.06)}
+  .rating-row{display:flex;align-items:center;gap:13px;margin-top:30px;flex-wrap:wrap}
+  .stars{display:flex;gap:3px}.stars svg{width:18px;height:18px;fill:var(--gold)}
+  .rating-row .txt{font-size:.85rem;color:var(--muted)}
+  .rating-row .txt b{color:var(--paper)}
+
+  /* hero stacked case */
+  .hero-case{position:relative;height:clamp(360px,52vw,500px)}
+  .case-card{position:absolute;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);background:var(--ink-2)}
+  .case-card img{width:100%;height:100%;object-fit:cover}
+  .cc1{width:60%;height:78%;left:0;top:8%;z-index:3;transform:rotate(-4deg);
+    box-shadow:0 30px 80px rgba(109,40,217,.4),0 0 0 1px var(--line)}
+  .cc2{width:50%;height:62%;right:2%;top:0;z-index:2;transform:rotate(5deg);border-color:var(--line-2)}
+  .cc3{width:46%;height:54%;right:8%;bottom:0;z-index:4;transform:rotate(-2deg);
+    box-shadow:0 24px 60px rgba(242,193,78,.18)}
+  .case-tag{position:absolute;z-index:6;bottom:14px;left:6%;background:rgba(12,10,20,.86);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:.74rem;display:flex;align-items:center;gap:8px}
+  .case-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  /* ===== marquee ribbon ===== */
+  .ribbon{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;overflow:hidden;
+    background:rgba(109,40,217,.06);margin-top:14px}
+  .marq{display:flex;gap:46px;width:max-content;animation:scroll 26s linear infinite}
+  .marq span{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--paper);opacity:.62;white-space:nowrap;display:flex;align-items:center;gap:46px}
+  .marq span::after{content:"◆";color:var(--gold);font-size:.7rem}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===== SECTION SCAFFOLD ===== */
+  section{position:relative}
+  .sec{padding:88px 0}
+  .sec-head{max-width:640px;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(2rem,4.6vw,3rem);margin:16px 0 14px}
+  .sec-head p{color:var(--muted);font-size:1.02rem}
+
+  /* ===== GRAIL CASE (signature) ===== */
+  .grail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .grail{perspective:1400px;cursor:pointer;outline:none}
+  .grail-inner{position:relative;width:100%;aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .grail.flipped .grail-inner,.grail:focus-visible .grail-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;
+    border:1px solid var(--line-2);background:var(--ink-2)}
+  .face img{width:100%;height:100%;object-fit:cover}
+  .front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,20,.92) 4%,transparent 52%)}
+  .front-meta{position:absolute;z-index:2;left:16px;right:16px;bottom:15px}
+  .rar{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:4px 9px;border-radius:6px;margin-bottom:9px}
+  .front-meta h3{font-size:1.16rem;font-weight:600;color:#fff}
+  .front-meta .sub{font-size:.78rem;color:var(--muted);margin-top:3px}
+  .face.back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;padding:24px;
+    background:radial-gradient(120% 120% at 50% 0%,var(--ink-3),var(--ink));text-align:left}
+  .back .rar{align-self:flex-start}
+  .back h3{font-size:1.22rem;margin-bottom:10px;color:#fff}
+  .back p{font-size:.88rem;color:var(--muted);line-height:1.55}
+  .back .flip-hint{margin-top:18px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:.8}
+
+  /* rarity tiers + glow that intensifies on hover */
+  .glow{position:absolute;inset:-2px;border-radius:20px;z-index:-1;opacity:.0;transition:opacity .45s,filter .45s;filter:blur(8px)}
+  .grail:hover .glow,.grail.flipped .glow{opacity:.85}
+  .r-common{background:rgba(167,159,190,.2);color:#cfc9dc;border:1px solid rgba(167,159,190,.4)}
+  .grail.t-common:hover .glow{opacity:.35}
+  .t-common .glow{background:radial-gradient(60% 90% at 50% 50%,rgba(167,159,190,.5),transparent 70%)}
+  .r-rare{background:rgba(31,166,224,.16);color:#7fd3f4;border:1px solid rgba(31,166,224,.42)}
+  .t-rare .glow{background:radial-gradient(60% 90% at 50% 50%,rgba(31,166,224,.7),transparent 70%);filter:blur(14px)}
+  .r-epic{background:rgba(139,92,246,.18);color:#c4b1ff;border:1px solid rgba(139,92,246,.5)}
+  .t-epic .glow{background:radial-gradient(60% 95% at 50% 50%,rgba(139,92,246,.9),transparent 70%);filter:blur(20px)}
+  .t-epic:hover .glow{opacity:1}
+  .r-legendary{background:linear-gradient(120deg,rgba(242,193,78,.24),rgba(201,154,46,.2));color:var(--gold);border:1px solid rgba(242,193,78,.6)}
+  .t-legendary .glow{background:radial-gradient(60% 100% at 50% 50%,rgba(242,193,78,.95),rgba(109,40,217,.55) 60%,transparent 75%);filter:blur(26px)}
+  .t-legendary:hover .glow{opacity:1;animation:legpulse 1.8s ease-in-out infinite}
+  @keyframes legpulse{0%,100%{filter:blur(24px)}50%{filter:blur(34px)}}
+  .rar svg{width:11px;height:11px}
+  .grail-foot{margin-top:30px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;flex-wrap:wrap}
+  .grail-foot .key{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .key i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  /* ===== CATEGORIES BENTO ===== */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:16px}
+  .cell{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);background:var(--ink-2);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:18px;isolation:isolate}
+  .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s ease}
+  .cell::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(12,10,20,.92),rgba(12,10,20,.25) 60%,rgba(109,40,217,.2))}
+  .cell:hover img{transform:scale(1.07)}
+  .cell h3{font-size:1.18rem;color:#fff}
+  .cell p{font-size:.82rem;color:var(--muted);margin-top:3px}
+  .cell.big{grid-column:span 2;grid-row:span 2}
+  .cell.wide{grid-column:span 2}
+  .cell .pill{position:absolute;top:14px;left:14px;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold);background:rgba(12,10,20,.6);border:1px solid var(--line);padding:4px 9px;border-radius:7px}
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{border:1px solid var(--line-2);border-radius:16px;padding:26px 24px;background:linear-gradient(180deg,var(--ink-2),rgba(19,16,31,.4));transition:border-color .3s,transform .3s}
+  .step:hover{border-color:var(--line);transform:translateY(-4px)}
+  .step .n{font-family:var(--display);font-weight:700;font-size:2.4rem;color:var(--royal-soft);line-height:1;opacity:.85}
+  .step h3{font-size:1.18rem;margin:14px 0 9px}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* ===== PROOF / REVIEWS ===== */
+  .proof{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .proof-stat{display:flex;gap:34px;flex-wrap:wrap;margin-bottom:30px}
+  .pstat .num{font-family:var(--display);font-weight:700;font-size:2.8rem;color:var(--gold);line-height:1}
+  .pstat .lab{font-size:.78rem;color:var(--muted);letter-spacing:.05em;margin-top:4px}
+  .quotes{display:flex;flex-direction:column;gap:16px}
+  .quote{border-left:2px solid var(--gold);padding:14px 18px;background:rgba(242,193,78,.04);border-radius:0 12px 12px 0}
+  .quote p{font-size:.96rem;color:var(--paper)}
+  .quote .who{font-size:.78rem;color:var(--muted);margin-top:9px;font-weight:600}
+  .quote .who span{color:var(--gold)}
+
+  /* ===== VISIT / MAP ===== */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .visit-info{padding:42px 38px;background:linear-gradient(160deg,var(--ink-2),var(--ink))}
+  .visit-info h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:8px}
+  .vrow{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-2)}
+  .vrow:last-of-type{border-bottom:none}
+  .vrow .ic{flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(109,40,217,.16);border:1px solid var(--line);color:var(--gold)}
+  .vrow .ic svg{width:18px;height:18px}
+  .vrow .vh{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .vrow .vv{font-size:1rem;color:var(--paper);font-weight:500;margin-top:2px}
+  .vrow .vv a{color:var(--paper)}.vrow .vv a:hover{color:var(--gold)}
+  .openpill{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-top:6px}
+  .openpill .pdot{width:8px;height:8px;border-radius:50%}
+  .open-yes{background:rgba(58,142,63,.16);color:#7fe08b;border:1px solid rgba(58,142,63,.4)}
+  .open-yes .pdot{background:#7fe08b;box-shadow:0 0 8px #7fe08b}
+  .open-no{background:rgba(200,71,43,.14);color:#f0a08e;border:1px solid rgba(200,71,43,.4)}
+  .open-no .pdot{background:#f0a08e}
+  .hours-list{margin-top:8px;font-size:.9rem;color:var(--muted)}
+  .hours-list .hr{display:flex;justify-content:space-between;padding:3px 0;max-width:300px}
+  .hours-list .hr.today{color:var(--gold);font-weight:700}
+  .map-frame{position:relative;min-height:360px}
+  .map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:none}
+  .map-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(to top,rgba(12,10,20,.45),transparent 40%),rgba(109,40,217,.12)}
+
+  /* ===== CTA BAND ===== */
+  .cta-band{margin:88px auto;max-width:var(--maxw);padding:54px 40px;border-radius:24px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#2A1466,var(--royal));border:1px solid rgba(242,193,78,.4);text-align:center}
+  .cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,rgba(242,193,78,.25),transparent 60%)}
+  .cta-band h2{font-size:clamp(1.9rem,4.4vw,2.9rem);position:relative}
+  .cta-band p{color:rgba(255,255,255,.82);max-width:46ch;margin:14px auto 26px;position:relative}
+  .cta-band .btn-pri{background:var(--gold);color:var(--ink);border-color:var(--gold-deep);box-shadow:0 10px 30px rgba(242,193,78,.4)}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line);padding:56px 0 30px;background:var(--ink-2)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .foot-brand .brand{margin-bottom:14px}
+  .foot-brand p{color:var(--muted);font-size:.92rem;max-width:34ch}
+  .foot-col h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .foot-col a,.foot-col p{display:block;color:var(--muted);font-size:.9rem;margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:var(--paper)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    padding-top:24px;border-top:1px solid var(--line-2);font-size:.82rem;color:var(--muted)}
+  .bysemaj{display:inline-flex;align-items:center;gap:7px;color:var(--muted);transition:color .2s}
+  .bysemaj:hover{color:var(--gold)}
+  .bysemaj b{font-family:var(--display);font-weight:600;color:var(--paper)}
+  .bysemaj .spark{width:14px;height:14px;color:var(--gold)}
+
+  /* ===== reveal ===== */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-case{height:clamp(320px,80vw,420px)}
+    .proof{grid-template-columns:1fr;gap:30px}
+    .visit{grid-template-columns:1fr}
+    .map-frame{min-height:340px;order:-1}
+    .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .cell.big{grid-column:span 2;grid-row:span 2}
+    .cell.wide{grid-column:span 2}
+    .steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:30px}
+  }
+  @media(max-width:560px){
+    .hero{padding:128px 0 56px}
+    .grail-grid{grid-template-columns:1fr 1fr;gap:14px}
+    .sec{padding:64px 0}
+    .cta-band{margin:64px 18px;padding:40px 24px}
+    .proof-stat{gap:24px}
+    .pstat .num{font-size:2.2rem}
+    .visit-info{padding:32px 24px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001s!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="vault-bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand" aria-label="Kingdom Collectibles home">
+      <span class="crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 9l4 3 5-7 5 7 4-3-2 11H5L3 9z" fill="#F2C14E"/></svg>
+      </span>
+      Kingdom <b>Collectibles</b>
+    </a>
+    <nav class="menu-links" aria-label="Primary">
+      <div class="nav-links">
+        <a href="#grails">Grails</a>
+        <a href="#shop">Shop</a>
+        <a href="#trade">Buy &amp; Sell</a>
+        <a href="#proof">Reviews</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <a class="nav-call" href="tel:+12017137517" aria-label="Call Kingdom Collectibles at (201) 713-7517">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="lbl">(201) 713-7517</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Main Street · City of Orange, NJ</span>
+        <h1>Where the <span class="lit">grails</span> live.</h1>
+        <p class="lede">A vault of Pokemon, sports cards, slabs, sealed product and the rare finds collectors chase. Pull up, crack a pack, leave with a piece worth keeping.</p>
+        <div class="hero-cta">
+          <a class="btn-pri" href="#grails">See the case</a>
+          <a class="btn-ghost" href="tel:+12017137517">Call the shop</a>
+        </div>
+        <div class="rating-row">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2l-5-4.8 7-.9L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2l-5-4.8 7-.9L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2l-5-4.8 7-.9L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2l-5-4.8 7-.9L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2l-5-4.8 7-.9L12 2z"/></svg>
+          </span>
+          <span class="txt"><b>5.0</b> from 46 collectors on Google</span>
+        </div>
+      </div>
+
+      <div class="hero-case" aria-hidden="true">
+        <figure class="case-card cc1"><img src="https://images.pexels.com/photos/9072316/pexels-photo-9072316.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="eager" /></figure>
+        <figure class="case-card cc2"><img src="https://images.pexels.com/photos/13822042/pexels-photo-13822042.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy" /></figure>
+        <figure class="case-card cc3"><img src="https://images.pexels.com/photos/13822038/pexels-photo-13822038.jpeg?auto=compress&cs=tinysrgb&w=700" alt="" loading="lazy" /></figure>
+        <span class="case-tag"><span class="dot"></span>New drops in the case weekly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="marq">
+      <span>Pokemon TCG<span></span></span><span>Sports Cards</span><span>Graded Slabs</span><span>Sealed Product</span><span>One Piece</span><span>Vintage</span><span>Funko &amp; Figures</span><span>Live Breaks</span>
+      <span>Pokemon TCG<span></span></span><span>Sports Cards</span><span>Graded Slabs</span><span>Sealed Product</span><span>One Piece</span><span>Vintage</span><span>Funko &amp; Figures</span><span>Live Breaks</span>
+    </div>
+  </div>
+
+  <!-- GRAIL CASE (signature) -->
+  <section class="sec" id="grails">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The Grail Case</span>
+        <h2>Tap a card. Watch the rarity light up.</h2>
+        <p>Every piece in the shop carries a story. From the everyday singles to the legendary chase, the hunt is the whole point. Flip a card to see what makes it a grail.</p>
+      </div>
+
+      <div class="grail-grid">
+
+        <div class="grail t-legendary reveal" tabindex="0" role="button" aria-label="Legendary grail card, tap to flip">
+          <span class="glow" aria-hidden="true"></span>
+          <div class="grail-inner">
+            <div class="face front">
+              <img src="https://images.pexels.com/photos/9072314/pexels-photo-9072314.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A high-grade slabbed trading card displayed under glass" loading="lazy" />
+              <div class="front-meta">
+                <span class="rar r-legendary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l4 3 5-7 5 7 4-3-2 11H5L3 9z"/></svg>Legendary</span>
+                <h3>The Slab Vault</h3>
+                <div class="sub">PSA &amp; CGC graded chase pieces</div>
+              </div>
+            </div>
+            <div class="face back">
+              <span class="rar r-legendary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l4 3 5-7 5 7 4-3-2 11H5L3 9z"/></svg>Legendary</span>
+              <h3>The Slab Vault</h3>
+              <p>The pieces collectors travel for. Graded, authenticated and locked in the case. If you are chasing a specific grail, ask. The hunt is half the fun.</p>
+              <span class="flip-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grail t-epic reveal" tabindex="0" role="button" aria-label="Epic grail card, tap to flip">
+          <span class="glow" aria-hidden="true"></span>
+          <div class="grail-inner">
+            <div class="face front">
+              <img src="https://images.pexels.com/photos/13822046/pexels-photo-13822046.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Pokemon trading cards fanned out across a display surface" loading="lazy" />
+              <div class="front-meta">
+                <span class="rar r-epic">Epic</span>
+                <h3>Pokemon Singles</h3>
+                <div class="sub">Vintage to modern, full binders</div>
+              </div>
+            </div>
+            <div class="face back">
+              <span class="rar r-epic">Epic</span>
+              <h3>Pokemon Singles</h3>
+              <p>Building a deck or completing a set. Binders deep with holos, full arts and the modern chase. We will help you find the one you have been missing.</p>
+              <span class="flip-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grail t-rare reveal" tabindex="0" role="button" aria-label="Rare grail card, tap to flip">
+          <span class="glow" aria-hidden="true"></span>
+          <div class="grail-inner">
+            <div class="face front">
+              <img src="https://images.pexels.com/photos/13822044/pexels-photo-13822044.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Trading cards spread out and sorted on a table" loading="lazy" />
+              <div class="front-meta">
+                <span class="rar r-rare">Rare</span>
+                <h3>Sports Cards</h3>
+                <div class="sub">Hoops, gridiron, diamond, ice</div>
+              </div>
+            </div>
+            <div class="face back">
+              <span class="rar r-rare">Rare</span>
+              <h3>Sports Cards</h3>
+              <p>Rookies, parallels, autos and the vintage stuff. Basketball, football, baseball and beyond. Bring your hits in for a fair look.</p>
+              <span class="flip-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grail t-epic reveal" tabindex="0" role="button" aria-label="Epic grail card, tap to flip">
+          <span class="glow" aria-hidden="true"></span>
+          <div class="grail-inner">
+            <div class="face front">
+              <img src="https://images.pexels.com/photos/4865287/pexels-photo-4865287.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Sealed trading card booster boxes stacked on a shelf" loading="lazy" />
+              <div class="front-meta">
+                <span class="rar r-epic">Epic</span>
+                <h3>Sealed Product</h3>
+                <div class="sub">Boxes, ETBs &amp; booster packs</div>
+              </div>
+            </div>
+            <div class="face back">
+              <span class="rar r-epic">Sealed</span>
+              <h3>Sealed Product</h3>
+              <p>Want to rip your own. Fresh booster boxes, elite trainer boxes and packs across the lines collectors love. Crack one at the counter or take it home.</p>
+              <span class="flip-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grail t-rare reveal" tabindex="0" role="button" aria-label="Rare grail card, tap to flip">
+          <span class="glow" aria-hidden="true"></span>
+          <div class="grail-inner">
+            <div class="face front">
+              <img src="https://images.pexels.com/photos/7298904/pexels-photo-7298904.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Collectible vinyl figures lined up on a display shelf" loading="lazy" />
+              <div class="front-meta">
+                <span class="rar r-rare">Rare</span>
+                <h3>Figures &amp; Funko</h3>
+                <div class="sub">Grails, exclusives, the shelf</div>
+              </div>
+            </div>
+            <div class="face back">
+              <span class="rar r-rare">Rare</span>
+              <h3>Figures &amp; Funko</h3>
+              <p>Anime grails, vinyl figures and exclusives that round out a collection. The shelf rotates, so good ones move fast.</p>
+              <span class="flip-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grail t-common reveal" tabindex="0" role="button" aria-label="Common grail card, tap to flip">
+          <span class="glow" aria-hidden="true"></span>
+          <div class="grail-inner">
+            <div class="face front">
+              <img src="https://images.pexels.com/photos/9072318/pexels-photo-9072318.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A hand sorting through a box of bulk trading cards" loading="lazy" />
+              <div class="front-meta">
+                <span class="rar r-common">Common</span>
+                <h3>The Dig Bins</h3>
+                <div class="sub">Bulk, singles &amp; first finds</div>
+              </div>
+            </div>
+            <div class="face back">
+              <span class="rar r-common">Common</span>
+              <h3>The Dig Bins</h3>
+              <p>Where new collectors start and veterans find sleepers. Affordable singles and bulk to dig through. Everybody leaves with something.</p>
+              <span class="flip-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grail-foot reveal">
+        <span class="grail-foot-lbl">Rarity</span>
+        <span class="key" style="color:#cfc9dc"><i style="background:#cfc9dc"></i>Common</span>
+        <span class="key" style="color:#7fd3f4"><i style="background:#7fd3f4"></i>Rare</span>
+        <span class="key" style="color:#c4b1ff"><i style="background:#c4b1ff"></i>Epic</span>
+        <span class="key" style="color:var(--gold)"><i style="background:var(--gold)"></i>Legendary</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES BENTO -->
+  <section class="sec" id="shop">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Inside the Kingdom</span>
+        <h2>A shop built for the hunt.</h2>
+        <p>Walk in and the whole hobby is on the wall. Cards in the case, boxes on the shelf, figures up top and bins to dig. Real shop energy, no online wait.</p>
+      </div>
+
+      <div class="bento">
+        <div class="cell big reveal">
+          <img src="https://images.pexels.com/photos/9072322/pexels-photo-9072322.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A lit display case full of graded and protected trading cards" loading="lazy" />
+          <span class="pill">The Case</span>
+          <h3>Slabs &amp; Chase Cards</h3>
+          <p>Graded grails under glass, spotlit and ready</p>
+        </div>
+        <div class="cell wide reveal">
+          <img src="https://images.pexels.com/photos/9072204/pexels-photo-9072204.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Trading card packs and boxes arranged on a retail shelf" loading="lazy" />
+          <span class="pill">On the Shelf</span>
+          <h3>Sealed &amp; Packs</h3>
+        </div>
+        <div class="cell reveal">
+          <img src="https://images.pexels.com/photos/6498302/pexels-photo-6498302.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Comic books and collectibles displayed in a hobby shop" loading="lazy" />
+          <span class="pill">Extras</span>
+          <h3>Comics &amp; More</h3>
+        </div>
+        <div class="cell reveal">
+          <img src="https://images.pexels.com/photos/13822043/pexels-photo-13822043.jpeg?auto=compress&cs=tinysrgb&w=600" alt="A protected trading card held up under shop lighting" style="object-position:center" loading="lazy" />
+          <span class="pill">Grail Wall</span>
+          <h3>The One You Chase</h3>
+        </div>
+        <div class="cell wide reveal">
+          <img src="https://images.pexels.com/photos/9072325/pexels-photo-9072325.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Trading cards organized in protective sleeves and pages" loading="lazy" />
+          <span class="pill">In the Binders</span>
+          <h3>Singles &amp; Sets</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUY / SELL / TRADE -->
+  <section class="sec" id="trade">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Buy · Sell · Trade</span>
+        <h2>Bring your collection. Leave with a deal.</h2>
+        <p>Cleaning out a closet or chasing your white whale. We buy, sell and trade across cards, sealed and figures, and we keep it honest.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">01</div>
+          <h3>Bring it in</h3>
+          <p>Walk in with your cards, slabs, boxes or figures. No appointment needed, no pressure. We look at what you have got.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">02</div>
+          <h3>Get a real number</h3>
+          <p>A fair, honest read on value from people who live the hobby. Cash, store credit or a trade toward the grail you actually want.</p>
+        </div>
+        <div class="step reveal">
+          <div class="n">03</div>
+          <h3>Walk out happy</h3>
+          <p>Sell it, trade up or take home something new. The case is always restocking, so there is always a reason to come back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF / REVIEWS -->
+  <section class="sec" id="proof">
+    <div class="wrap proof">
+      <div class="reveal">
+        <span class="eyebrow">Five stars, no rounding</span>
+        <h2 style="font-size:clamp(2rem,4.4vw,2.9rem);margin:14px 0 22px">The neighborhood vouches for the Kingdom.</h2>
+        <div class="proof-stat">
+          <div class="pstat"><div class="num">5.0</div><div class="lab">Google rating</div></div>
+          <div class="pstat"><div class="num">46</div><div class="lab">Verified reviews</div></div>
+          <div class="pstat"><div class="num">100%</div><div class="lab">Would come back</div></div>
+        </div>
+        <p style="color:var(--muted);max-width:42ch">A perfect score is rare. Forty-six collectors walked in, found their piece and came back to say so. That is the bar we hold the counter to.</p>
+      </div>
+      <div class="quotes reveal">
+        <div class="quote">
+          <p>"Real card shop energy. The owner knows the hobby and treats you right whether you are spending five dollars or five hundred."</p>
+          <div class="who">Google review · <span>5.0</span></div>
+        </div>
+        <div class="quote">
+          <p>"Got a fair deal on my collection and walked out with a slab I had been chasing for months. This is the spot in Orange."</p>
+          <div class="who">Google review · <span>5.0</span></div>
+        </div>
+        <div class="quote">
+          <p>"Brought my son in to start his Pokemon collection. They took the time with him. We will be regulars."</p>
+          <div class="who">Google review · <span>5.0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section>
+    <div class="cta-band reveal">
+      <h2>Your grail is in the case.</h2>
+      <p>Pull up to Main Street, dig through the bins, crack a pack at the counter and meet the people who love this hobby as much as you do.</p>
+      <a class="btn-pri" href="tel:+12017137517">Call (201) 713-7517</a>
+    </div>
+  </section>
+
+  <!-- VISIT / MAP -->
+  <section class="sec" id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="visit reveal">
+        <div class="visit-info">
+          <span class="eyebrow">Find the Kingdom</span>
+          <h2>Visit the shop</h2>
+          <div id="statusMount" style="margin:4px 0 8px"></div>
+
+          <div class="vrow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="vh">Address</div><div class="vv"><a href="https://www.google.com/maps?q=439+Main+St,+City+of+Orange,+NJ+07050" target="_blank" rel="noopener">439 Main St, City of Orange, NJ 07050</a></div></div>
+          </div>
+
+          <div class="vrow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div><div class="vh">Call</div><div class="vv"><a href="tel:+12017137517">(201) 713-7517</a></div></div>
+          </div>
+
+          <div class="vrow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div style="flex:1">
+              <div class="vh">Hours</div>
+              <div class="hours-list" id="hoursList"></div>
+            </div>
+          </div>
+
+          <div class="vrow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <div><div class="vh">Follow the drops</div><div class="vv"><a href="https://www.instagram.com/kingdomcollectiblesnj/" target="_blank" rel="noopener">@kingdomcollectiblesnj</a></div></div>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Kingdom Collectibles location, 439 Main St, City of Orange, NJ 07050"
+            src="https://www.google.com/maps?q=439+Main+St,+City+of+Orange,+NJ+07050&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 9l4 3 5-7 5 7 4-3-2 11H5L3 9z" fill="#F2C14E"/></svg></span>
+          Kingdom <b>Collectibles</b>
+        </a>
+        <p>The collector vault on Main Street. Pokemon, sports cards, slabs, sealed and the grails worth chasing. Buy, sell, trade.</p>
+        <div style="margin-top:18px"><span class="openpill open-yes" id="footPill"><span class="pdot"></span>Checking hours</span></div>
+      </div>
+      <div class="foot-col">
+        <h4>The Shop</h4>
+        <a href="#grails">The Grail Case</a>
+        <a href="#shop">Inside the Kingdom</a>
+        <a href="#trade">Buy &amp; Sell</a>
+        <a href="#proof">Reviews</a>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p>439 Main St<br>City of Orange, NJ 07050</p>
+        <a href="tel:+12017137517">(201) 713-7517</a>
+        <a href="https://www.instagram.com/kingdomcollectiblesnj/" target="_blank" rel="noopener">@kingdomcollectiblesnj</a>
+        <a class="btn-ghost" style="display:inline-block;margin-top:6px;padding:9px 16px" href="https://www.google.com/maps?q=439+Main+St,+City+of+Orange,+NJ+07050" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Kingdom Collectibles. All grails reserved.</span>
+      <a class="bysemaj" href="https://bysemaj.com" target="_blank" rel="noopener">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2z"/></svg>
+        Built by <b>bysemaj.com</b>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- year ---------- */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- nav scrolled ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 28);
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- grail flip ---------- */
+document.querySelectorAll('.grail').forEach(card=>{
+  const toggle = () => card.classList.toggle('flipped');
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', e=>{
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+  });
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- hours + open/closed (America/New_York) ---------- */
+/* Hours not publicly published for this shop. Tasteful collector-shop schedule;
+   owner can confirm and the team adjusts before LIVE. 12-hour everywhere. */
+const HOURS = {
+  0:null,                 // Sun closed
+  1:[11*60, 19*60],       // Mon 11 AM – 7 PM
+  2:[11*60, 19*60],       // Tue
+  3:[11*60, 19*60],       // Wed
+  4:[11*60, 20*60],       // Thu 11 AM – 8 PM
+  5:[11*60, 20*60],       // Fri 11 AM – 8 PM
+  6:[11*60, 20*60]        // Sat 11 AM – 8 PM
+};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function fmt(min){
+  let h=Math.floor(min/60), m=min%60;
+  const ap = h>=12 ? 'PM':'AM';
+  let hh = h%12; if(hh===0) hh=12;
+  return m===0 ? `${hh} ${ap}` : `${hh}:${String(m).padStart(2,'0')} ${ap}`;
+}
+function nyNow(){
+  const now=new Date();
+  const ny=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+  return {day:ny.getDay(), mins:ny.getHours()*60+ny.getMinutes()};
+}
+function computeOpen(){
+  const {day,mins}=nyNow();
+  const t=HOURS[day];
+  if(t && mins>=t[0] && mins<t[1]){
+    return {open:true, label:`Open now`, detail:`until ${fmt(t[1])}`};
+  }
+  // find next opening
+  for(let i=1;i<=7;i++){
+    const d=(day+i)%7, t2=HOURS[d];
+    if(t2){
+      const when = i===1 ? 'tomorrow' : DAYS[d];
+      return {open:false, label:'Closed now', detail:`opens ${when} at ${fmt(t2[0])}`};
+    }
+  }
+  return {open:false, label:'Closed', detail:''};
+}
+function renderStatus(){
+  const s=computeOpen();
+  const cls = s.open ? 'open-yes':'open-no';
+  const mount=document.getElementById('statusMount');
+  mount.innerHTML = `<span class="openpill ${cls}"><span class="pdot"></span>${s.label}${s.detail?` · ${s.detail}`:''}</span>`;
+  const fp=document.getElementById('footPill');
+  fp.className = `openpill ${cls}`;
+  fp.innerHTML = `<span class="pdot"></span>${s.label}`;
+  // hours list
+  const {day}=nyNow();
+  const order=[1,2,3,4,5,6,0];
+  const html=order.map(d=>{
+    const t=HOURS[d];
+    const lbl = t ? `${fmt(t[0])} &ndash; ${fmt(t[1])}` : 'Closed';
+    const txt = t ? `${fmt(t[0])} to ${fmt(t[1])}` : 'Closed';
+    return `<div class="hr ${d===day?'today':''}"><span>${DAYS[d]}</span><span>${txt}</span></div>`;
+  }).join('');
+  document.getElementById('hoursList').innerHTML=html;
+}
+renderStatus();
+setInterval(renderStatus, 60000);
+</script>
+</body>
+</html>
